@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBH Matrimony | Find Your Life Partner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sbh-primary: #be123c;
+            --sbh-primary-dark: #9f1239;
+            --sbh-secondary: #1e293b;
+            --sbh-bg: #fff1f2;
+            --sbh-light: #f8fafc;
+        }
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .navbar-sbh {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .brand-text { color: var(--sbh-primary); font-weight: 700; }
+        .nav-pill-btn {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            border-radius: 8px;
+            padding: 7px 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .nav-pill-btn:hover, .nav-pill-btn.active {
+            background-color: #ffe4e6;
+            color: var(--sbh-primary);
+        }
+        .hero-matrimony {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            border-bottom: 1px solid #fecdd3;
+            padding: 45px 0;
+        }
+        .card-clean {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s;
+        }
+        .card-clean:hover { transform: translateY(-2px); }
+        .btn-sbh {
+            background: var(--sbh-primary);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+        }
+        .btn-sbh:hover { background: var(--sbh-primary-dark); color: #fff; }
+        .profile-img-box {
+            height: 190px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.8rem;
+            color: #94a3b8;
+            position: relative;
+        }
+        .verified-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #059669;
+            color: white;
+            font-size: 0.72rem;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .online-dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+        }
+        .hide { display: none !important; }
+        .stat-card {
+            border-radius: 12px;
+            padding: 18px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-sbh sticky-top">
+    <div class="container">
+        <a class="navbar-brand brand-text fs-4" href="#" onclick="showTab('homeTab'); return false;">
+            <i class="fa-solid fa-heart me-2"></i>SBH Matrimony
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sbhNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="sbhNav">
+            <div class="ms-auto d-flex flex-wrap gap-1 align-items-center mt-2 mt-lg-0">
+                <a class="nav-pill-btn active" id="nav-homeTab" onclick="showTab('homeTab')">Home</a>
+                <a class="nav-pill-btn" id="nav-browseTab" onclick="showTab('browseTab')">Browse Profiles</a>
+                <a class="nav-pill-btn" id="nav-matchesTab" onclick="showTab('matchesTab')">My Matches</a>
+                <a class="nav-pill-btn" id="nav-messagesTab" onclick="showTab('messagesTab')">Messages</a>
+                <a class="nav-pill-btn" id="nav-shortlistTab" onclick="showTab('shortlistTab')">Shortlisted</a>
+                <a class="nav-pill-btn" id="nav-profileTab" onclick="showTab('profileTab')">My Profile</a>
+                <a class="nav-pill-btn" id="nav-membershipTab" onclick="showTab('membershipTab')">Membership</a>
+                <a class="nav-pill-btn text-dark border ms-lg-2" id="nav-adminTab" onclick="showTab('adminTab')">
+                    <i class="fa-solid fa-shield-halved me-1"></i>Admin
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- 1. HOME TAB -->
+<div id="homeTab">
+    <section class="hero-matrimony">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                    <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill mb-3 fw-semibold">
+                        <i class="fa-solid fa-check-circle me-1"></i> Student Business Hub India - विश्वासार्ह विवाह सेवा
+                    </span>
+                    <h1 class="display-5 fw-bold text-dark mb-3">Find Your Life Partner</h1>
+                    <p class="lead text-secondary mb-4">
+                        वधू, वर आणि पालक नोंदणी, सुरक्षित प्रोफाइल्स, स्मार्ट मॅचमेकिंग, चॅट, मेम्बरशिप आणि SBH वैयक्तिक मदतीसह तुमचा योग्य जीवनसाथी शोधा.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-sbh px-4 py-2 fs-6" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            <i class="fa-solid fa-user-plus me-1"></i> Register Free
+                        </button>
+                        <button class="btn btn-outline-dark px-4 py-2 fs-6" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card-clean p-4">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-magnifying-glass text-danger me-2"></i>Search Your Partner</h5>
+                        <form onsubmit="runSearch(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Bride / Groom</label>
+                                    <select id="sLooking" class="form-select form-select-sm">
+                                        <option value="All">All (वधू व वर)</option>
+                                        <option value="Bride">Bride (वधू)</option>
+                                        <option value="Groom">Groom (वर)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Age (वय)</label>
+                                    <select id="sAge" class="form-select form-select-sm">
+                                        <option value="All">Any Age</option>
+                                        <option value="21-25">21 - 25 Years</option>
+                                        <option value="26-30">26 - 30 Years</option>
+                                        <option value="31-40">31 - 40 Years</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">City (शहर)</label>
+                                    <input type="text" id="sCity" class="form-control form-control-sm" placeholder="उदा. Pune, Mumbai, Thane, Nashik">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Education (शिक्षण)</label>
+                                    <input type="text" id="sEdu" class="form-control form-control-sm" placeholder="उदा. B.E., MBA, B.Com, CA">
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-sbh w-100 py-2">
+                                        <i class="fa-solid fa-search me-1"></i> Search Profiles
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-3 text-center">
+            <div class="col-md-3 col-6">
+                <div class="card-clean p-3 h-100">
+                    <i class="fa-solid fa-user-check fa-2x text-success mb-2"></i>
+                    <h6 class="fw-bold mb-1">OTP & Email Verified</h6>
+                    <small class="text-muted">Bride, Groom & Parent नोंदणी</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card-clean p-3 h-100">
+                    <i class="fa-solid fa-sliders fa-2x text-primary mb-2"></i>
+                    <h6 class="fw-bold mb-1">Smart Search & Matches</h6>
+                    <small class="text-muted">Daily, Preferred व Mutual Matches</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card-clean p-3 h-100">
+                    <i class="fa-solid fa-comments fa-2x text-danger mb-2"></i>
+                    <h6 class="fw-bold mb-1">Interest, Chat & WhatsApp</h6>
+                    <small class="text-muted">सुरक्षित संवाद व Shortlist सुविधा</small>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card-clean p-3 h-100">
+                    <i class="fa-solid fa-handshake-angle fa-2x text-warning mb-2"></i>
+                    <h6 class="fw-bold mb-1">Plans & Assisted Help</h6>
+                    <small class="text-muted">Free ते Assisted Matchmaking</small>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 2. BROWSE PROFILES TAB -->
+<div id="browseTab" class="container py-4 hide">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h3 class="fw-bold mb-0"><i class="fa-solid fa-users text-danger me-2"></i>Browse & Search Profiles</h3>
+        <div class="d-flex gap-2">
+            <input type="text" id="searchIdInput" class="form-control form-control-sm" placeholder="Profile ID (उदा. SBHM101)">
+            <button class="btn btn-sbh btn-sm" onclick="filterById()">ID Search</button>
+            <button class="btn btn-outline-secondary btn-sm" onclick="renderProfiles(sampleProfiles)">Reset</button>
+        </div>
+    </div>
+
+    <div class="card-clean p-3 mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label class="small fw-semibold">Bride / Groom</label>
+                <select id="fType" class="form-select form-select-sm">
+                    <option value="All">All</option>
+                    <option value="Bride">Bride</option>
+                    <option value="Groom">Groom</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="small fw-semibold">Location (शहर/राज्य)</label>
+                <input type="text" id="fCity" class="form-control form-control-sm" placeholder="City / District / State">
+            </div>
+            <div class="col-md-2">
+                <label class="small fw-semibold">Community (ऐच्छिक)</label>
+                <input type="text" id="fComm" class="form-control form-control-sm" placeholder="ऐच्छिक">
+            </div>
+            <div class="col-md-2">
+                <label class="small fw-semibold">Profession</label>
+                <input type="text" id="fProf" class="form-control form-control-sm" placeholder="नोकरी / व्यवसाय">
+            </div>
+            <div class="col-md-2">
+                <label class="small fw-semibold">Status</label>
+                <select id="fFilter" class="form-select form-select-sm">
+                    <option value="All">Recent Profiles</option>
+                    <option value="Online">Online Profiles</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-1">
+                <button class="btn btn-sbh btn-sm w-100" onclick="applyAdvancedFilters()">Search</button>
+                <button class="btn btn-outline-secondary btn-sm" title="Saved Search" onclick="saveSearch()">
+                    <i class="fa-solid fa-bookmark"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4" id="profilesGrid"></div>
+</div>
+
+<!-- 3. MY MATCHES TAB -->
+<div id="matchesTab" class="container py-4 hide">
+    <h3 class="fw-bold mb-3"><i class="fa-solid fa-wand-magic-sparkles text-danger me-2"></i>My Matches</h3>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <button class="btn btn-sm btn-sbh" onclick="renderMatches('Daily')">Daily Matches</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="renderMatches('Preferred')">Preferred Matches</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="renderMatches('Mutual')">Mutual Matches</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="renderMatches('Reverse')">Reverse Matches</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="renderMatches('Viewed')">Who Viewed My Profile</button>
+    </div>
+    <div id="matchesGrid" class="row g-4"></div>
+</div>
+
+<!-- 4. MESSAGES TAB -->
+<div id="messagesTab" class="container py-4 hide">
+    <h3 class="fw-bold mb-3"><i class="fa-solid fa-comments text-danger me-2"></i>Messages, Interests & Notifications</h3>
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card-clean p-3 h-100">
+                <h6 class="fw-bold border-bottom pb-2">Express Interest / Accept-Decline</h6>
+                <div id="interestList" class="d-flex flex-column gap-2"></div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="card-clean p-3 d-flex flex-column" style="min-height: 360px;">
+                <h6 class="fw-bold border-bottom pb-2"><span class="online-dot"></span>Chat & Contact Options</h6>
+                <div id="chatBox" class="flex-grow-1 p-2 bg-light rounded mb-3" style="max-height:230px; overflow-y:auto;">
+                    <div class="text-muted small text-center mt-4">संवाद सुरू करण्यासाठी खाली संदेश लिहा.</div>
+                </div>
+                <form onsubmit="sendChatMessage(event)" class="d-flex gap-2">
+                    <input type="text" id="chatInput" class="form-control form-control-sm" placeholder="Send Message..." required>
+                    <button class="btn btn-sbh btn-sm px-3" type="submit">Send</button>
+                </form>
+                <div class="mt-2 d-flex flex-wrap gap-2">
+                    <a href="https://wa.me/919822668902?text=नमस्कार,%20SBH%20Matrimony%20मार्फत%20संपर्क%20साधायचा%20आहे." target="_blank" class="btn btn-success btn-sm">
+                        <i class="fa-brands fa-whatsapp me-1"></i>WhatsApp Contact
+                    </a>
+                    <button class="btn btn-outline-primary btn-sm" onclick="alert('Gold / Platinum मेंबरशिपनुसार संपर्क तपशील उपलब्ध.')">
+                        <i class="fa-solid fa-phone me-1"></i>Contact Details
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="alert('हा यूजर Block केला आहे.')">
+                        <i class="fa-solid fa-ban me-1"></i>Block User
+                    </button>
+                    <button class="btn btn-outline-danger btn-sm" onclick="alert('Fake Profile रिपोर्ट SBH Admin कडे पाठवला आहे.')">
+                        <i class="fa-solid fa-flag me-1"></i>Report Fake Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. SHORTLISTED TAB -->
+<div id="shortlistTab" class="container py-4 hide">
+    <h3 class="fw-bold mb-3"><i class="fa-solid fa-bookmark text-danger me-2"></i>Shortlisted Profiles</h3>
+    <div id="shortlistGrid" class="row g-4"></div>
+</div>
+
+<!-- 6. MY PROFILE TAB -->
+<div id="profileTab" class="container py-4 hide">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h3 class="fw-bold mb-0"><i class="fa-solid fa-id-card text-danger me-2"></i>My Profile Creation & Management</h3>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <span class="badge bg-success"><i class="fa-solid fa-shield-check me-1"></i>Verification Status: Active</span>
+            <button class="btn btn-outline-secondary btn-sm" onclick="alert('तुमचे प्रोफाईल तात्पुरते लपवले (Hidden) आहे.')">Hide Profile</button>
+            <button class="btn btn-outline-danger btn-sm" onclick="confirmDeleteAccount()">Delete Account</button>
+        </div>
+    </div>
+
+    <div class="card-clean p-4">
+        <form id="myProfileForm" onsubmit="saveMyProfile(event)">
+            <div class="row g-3">
+                <div class="col-12"><h6 class="fw-bold text-danger border-bottom pb-1">1. Basic Details & 2. Personal Details</h6></div>
+                <div class="col-md-3"><label class="small fw-semibold">नाव (Full Name)</label><input type="text" class="form-control form-control-sm" id="pName" required></div>
+                <div class="col-md-3"><label class="small fw-semibold">जन्मतारीख (DOB)</label><input type="date" class="form-control form-control-sm" id="pDob"></div>
+                <div class="col-md-2"><label class="small fw-semibold">वय (Age)</label><input type="number" class="form-control form-control-sm" id="pAge" value="25"></div>
+                <div class="col-md-2"><label class="small fw-semibold">उंची (Height)</label><input type="text" class="form-control form-control-sm" placeholder="5'6&quot;"></div>
+                <div class="col-md-2"><label class="small fw-semibold">वैवाहिक स्थिती</label><select class="form-select form-select-sm"><option>Never Married</option><option>Divorced</option><option>Widowed</option></select></div>
+                <div class="col-md-6"><label class="small fw-semibold">भाषा (Language)</label><input type="text" class="form-control form-control-sm" placeholder="Marathi, Hindi, English"></div>
+                <div class="col-md-6"><label class="small fw-semibold">राहण्याचे ठिकाण</label><input type="text" class="form-control form-control-sm" placeholder="City, District, State"></div>
+
+                <div class="col-12 mt-4"><h6 class="fw-bold text-danger border-bottom pb-1">3. Education, 4. Profession & 5. Income</h6></div>
+                <div class="col-md-4"><label class="small fw-semibold">शिक्षण व कॉलेज</label><input type="text" class="form-control form-control-sm" placeholder="उदा. B.E. / MBA / College Name"></div>
+                <div class="col-md-4"><label class="small fw-semibold">नोकरी / व्यवसाय / पद</label><input type="text" class="form-control form-control-sm" placeholder="उदा. Engineer / Business Owner"></div>
+                <div class="col-md-4"><label class="small fw-semibold">उत्पन्नाची श्रेणी (ऐच्छिक)</label><select class="form-select form-select-sm"><option>ऐच्छिक (Optional)</option><option>Below 5 LPA</option><option>5 - 10 LPA</option><option>10 - 20 LPA</option><option>20+ LPA</option></select></div>
+
+                <div class="col-12 mt-4"><h6 class="fw-bold text-danger border-bottom pb-1">6. Family Details, 7. Religion & Community, 8. Horoscope</h6></div>
+                <div class="col-md-4"><label class="small fw-semibold">कुटुंबाची माहिती</label><input type="text" class="form-control form-control-sm" placeholder="कुटुंब प्रकार, पालक व भावंड माहिती"></div>
+                <div class="col-md-4"><label class="small fw-semibold">Religion & Community (ऐच्छिक)</label><input type="text" class="form-control form-control-sm" placeholder="ऐच्छिक माहिती"></div>
+                <div class="col-md-4"><label class="small fw-semibold">Horoscope / कुंडली (ऐच्छिक)</label><input type="text" class="form-control form-control-sm" placeholder="रास, नक्षत्र, जन्मवेळ/ठिकाण (ऐच्छिक)"></div>
+
+                <div class="col-12 mt-4"><h6 class="fw-bold text-danger border-bottom pb-1">9. Photos & 10. Partner Preference</h6></div>
+                <div class="col-md-6"><label class="small fw-semibold">Profile Photos (Upload / Delete)</label><input type="file" class="form-control form-control-sm" accept="image/*" multiple></div>
+                <div class="col-md-6"><label class="small fw-semibold">Partner Preference (अपेक्षित जोडीदार)</label><input type="text" class="form-control form-control-sm" placeholder="अपेक्षित वय, उंची, शहर, शिक्षण, व्यवसाय"></div>
+
+                <div class="col-12 text-end mt-3">
+                    <button type="submit" class="btn btn-sbh px-4">Save / Update Profile</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 7. MEMBERSHIP TAB -->
+<div id="membershipTab" class="container py-4 hide">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold"><i class="fa-solid fa-crown text-warning me-2"></i>Membership & Income Plans</h3>
+        <p class="text-muted">SBH Matrimony साठी प्रस्तावित सुविधा आराखडा</p>
+    </div>
+    <div class="row g-3">
+        <div class="col-md">
+            <div class="card-clean p-3 text-center h-100 d-flex flex-column">
+                <h5 class="fw-bold">Free</h5>
+                <p class="text-muted small flex-grow-1">Registration, Profile, Basic Search</p>
+                <button class="btn btn-outline-dark btn-sm w-100" onclick="selectPlan('Free')">Free Plan</button>
+            </div>
+        </div>
+        <div class="col-md">
+            <div class="card-clean p-3 text-center h-100 d-flex flex-column">
+                <h5 class="fw-bold text-secondary">Silver</h5>
+                <p class="text-muted small flex-grow-1">अधिक Search सुविधा व मॅचेस</p>
+                <button class="btn btn-secondary btn-sm w-100" onclick="selectPlan('Silver')">Choose Silver</button>
+            </div>
+        </div>
+        <div class="col-md">
+            <div class="card-clean p-3 text-center h-100 d-flex flex-column border-warning">
+                <h5 class="fw-bold text-warning">Gold</h5>
+                <p class="text-muted small flex-grow-1">Contact सुविधा व थेट संवाद</p>
+                <button class="btn btn-warning btn-sm w-100 fw-bold" onclick="selectPlan('Gold')">Choose Gold</button>
+            </div>
+        </div>
+        <div class="col-md">
+            <div class="card-clean p-3 text-center h-100 d-flex flex-column border-primary">
+                <h5 class="fw-bold text-primary">Platinum</h5>
+                <p class="text-muted small flex-grow-1">Featured Profile, अधिक संपर्क सुविधा</p>
+                <button class="btn btn-primary btn-sm w-100" onclick="selectPlan('Platinum')">Choose Platinum</button>
+            </div>
+        </div>
+        <div class="col-md">
+            <div class="card-clean p-3 text-center h-100 d-flex flex-column border-danger">
+                <h5 class="fw-bold text-danger">Assisted</h5>
+                <p class="text-muted small flex-grow-1">SBH कडून वैयक्तिक Matchmaking मदत</p>
+                <button class="btn btn-sbh btn-sm w-100" onclick="selectPlan('Assisted')">Choose Assisted</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 8. ADMIN PANEL TAB -->
+<div id="adminTab" class="container py-4 hide">
+    <h3 class="fw-bold mb-3"><i class="fa-solid fa-shield-halved text-dark me-2"></i>SBH Admin Panel – नियंत्रण विभाग</h3>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6"><div class="stat-card bg-primary"><small>All Registered Users</small><h3 class="mb-0" id="admTotal">4</h3></div></div>
+        <div class="col-md-3 col-6"><div class="stat-card bg-success"><small>Verified & Approved</small><h3 class="mb-0" id="admVerified">4</h3></div></div>
+        <div class="col-md-3 col-6"><div class="stat-card bg-warning text-dark"><small>Interests & Payments</small><h3 class="mb-0">Active</h3></div></div>
+        <div class="col-md-3 col-6"><div class="stat-card bg-danger"><small>Fake Detection / Complaints</small><h3 class="mb-0">0</h3></div></div>
+    </div>
+
+    <div class="card-clean p-3">
+        <h6 class="fw-bold mb-2">Bride / Groom Management, Profile & Photo Approval, Suspend / Block</h6>
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered align-middle text-center small mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Profile ID</th>
+                        <th>Name</th>
+                        <th>Bride/Groom</th>
+                        <th>City</th>
+                        <th>Mobile Verification</th>
+                        <th>Photo Approval</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title fw-bold">Register Free - SBH Matrimony</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleRegister(event)">
+                    <div class="mb-2">
+                        <label class="small fw-semibold">Registration Type</label>
+                        <select id="rRole" class="form-select form-select-sm">
+                            <option value="Bride">Bride Registration (वधू नोंदणी)</option>
+                            <option value="Groom">Groom Registration (वर नोंदणी)</option>
+                            <option value="Parent">Parent Registration (पालक नोंदणी)</option>
+                        </select>
+                    </div>
+                    <div class="mb-2"><label class="small fw-semibold">पूर्ण नाव</label><input id="rName" type="text" class="form-control form-control-sm" required></div>
+                    <div class="mb-2"><label class="small fw-semibold">Mobile Number (OTP पडताळणी)</label><input id="rMobile" type="tel" class="form-control form-control-sm" pattern="[0-9]{10}" maxlength="10" required></div>
+                    <div class="mb-2"><label class="small fw-semibold">Email (Verification)</label><input id="rEmail" type="email" class="form-control form-control-sm" required></div>
+                    <div class="mb-3"><label class="small fw-semibold">Password</label><input id="rPass" type="password" class="form-control form-control-sm" required></div>
+                    <button type="submit" class="btn btn-sbh w-100">Register & Generate Profile ID</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Login to SBH Matrimony</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-2"><label class="small fw-semibold">Profile ID / Mobile / Email</label><input type="text" class="form-control form-control-sm" required></div>
+                    <div class="mb-3"><label class="small fw-semibold">Password</label><input type="password" class="form-control form-control-sm" required></div>
+                    <button type="submit" class="btn btn-sbh w-100 mb-2">Login</button>
+                    <div class="text-center">
+                        <a href="#" class="small text-danger" onclick="alert('OTP द्वारे Forgot Password लिंक पाठवली आहे.'); return false;">Forgot Password?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const sampleProfiles = [
+        { id: "SBHM101", name: "Priya Deshmukh", type: "Bride", age: 25, height: "5'4\"", city: "Pune", state: "Maharashtra", edu: "MBA Finance", prof: "Financial Analyst", comm: "Maratha", online: true, matchType: "Daily" },
+        { id: "SBHM102", name: "Rohan Patil", type: "Groom", age: 28, height: "5'10\"", city: "Mumbai", state: "Maharashtra", edu: "B.E. Computer", prof: "Software Engineer", comm: "Maratha", online: true, matchType: "Preferred" },
+        { id: "SBHM103", name: "Sneha Kulkarni", type: "Bride", age: 26, height: "5'3\"", city: "Thane", state: "Maharashtra", edu: "M.Sc IT", prof: "IT Consultant", comm: "Brahmin", online: false, matchType: "Mutual" },
+        { id: "SBHM104", name: "Amit Joshi", type: "Groom", age: 29, height: "5'9\"", city: "Nashik", state: "Maharashtra", edu: "B.Com, CA", prof: "Chartered Accountant", comm: "Brahmin", online: true, matchType: "Viewed" }
+    ];
+
+    let shortlistedIds = [];
+    let interests = ["SBHM102 कडून नवीन Interest आला आहे."];
+
+    function showTab(tabId) {
+        ['homeTab','browseTab','matchesTab','messagesTab','shortlistTab','profileTab','membershipTab','adminTab'].forEach(id => {
+            document.getElementById(id).classList.add('hide');
+            const nav = document.getElementById('nav-' + id);
+            if(nav) nav.classList.remove('active');
+        });
+        document.getElementById(tabId).classList.remove('hide');
+        const activeNav = document.getElementById('nav-' + tabId);
+        if(activeNav) activeNav.classList.add('active');
+        if(tabId === 'browseTab') renderProfiles(sampleProfiles);
+        if(tabId === 'matchesTab') renderMatches('Daily');
+        if(tabId === 'shortlistTab') renderShortlist();
+        if(tabId === 'messagesTab') renderInterests();
+        if(tabId === 'adminTab') renderAdminTable();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function createProfileCard(p) {
+        const isShort = shortlistedIds.includes(p.id);
+        return `
+        <div class="col-md-6 col-lg-3">
+            <div class="card-clean h-100 overflow-hidden">
+                <div class="profile-img-box">
+                    <i class="fa-solid ${p.type === 'Bride' ? 'fa-user-tie text-danger' : 'fa-user text-primary'}"></i>
+                    <span class="verified-badge"><i class="fa-solid fa-check me-1"></i>Verified</span>
+                </div>
+                <div class="p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <small class="text-muted fw-bold">${p.id}</small>
+                        <small>${p.online ? '<span class="online-dot"></span>Online' : 'Offline'}</small>
+                    </div>
+                    <h6 class="fw-bold mb-1">${p.name}</h6>
+                    <p class="small text-muted mb-2">${p.age} Yrs • ${p.height} • ${p.city}<br>${p.edu}<br>${p.prof}</p>
+                    <div class="d-flex gap-1">
+                        <button class="btn btn-sbh btn-sm flex-grow-1" onclick="expressInterest('${p.id}', '${p.name}')"><i class="fa-solid fa-heart me-1"></i>Interest</button>
+                        <button class="btn ${isShort ? 'btn-warning' : 'btn-outline-warning'} btn-sm" onclick="toggleShortlist('${p.id}')"><i class="fa-solid fa-bookmark"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function renderProfiles(list) {
+        document.getElementById('profilesGrid').innerHTML = list.length ? list.map(createProfileCard).join('') : '<p class="text-center text-muted">कोणतेही प्रोफाईल सापडले नाही.</p>';
+    }
+
+    function runSearch(e) {
+        e.preventDefault();
+        const type = document.getElementById('sLooking').value;
+        const city = document.getElementById('sCity').value.trim().toLowerCase();
+        const edu = document.getElementById('sEdu').value.trim().toLowerCase();
+        const filtered = sampleProfiles.filter(p =>
+            (type === 'All' || p.type === type) &&
+            (!city || p.city.toLowerCase().includes(city)) &&
+            (!edu || p.edu.toLowerCase().includes(edu))
+        );
+        showTab('browseTab');
+        renderProfiles(filtered);
+    }
+
+    function applyAdvancedFilters() {
+        const type = document.getElementById('fType').value;
+        const city = document.getElementById('fCity').value.trim().toLowerCase();
+        const comm = document.getElementById('fComm').value.trim().toLowerCase();
+        const prof = document.getElementById('fProf').value.trim().toLowerCase();
+        const onlineOnly = document.getElementById('fFilter').value === 'Online';
+        const filtered = sampleProfiles.filter(p =>
+            (type === 'All' || p.type === type) &&
+            (!city || p.city.toLowerCase().includes(city) || p.state.toLowerCase().includes(city)) &&
+            (!comm || p.comm.toLowerCase().includes(comm)) &&
+            (!prof || p.prof.toLowerCase().includes(prof)) &&
+            (!onlineOnly || p.online)
+        );
+        renderProfiles(filtered);
+    }
+
+    function filterById() {
+        const id = document.getElementById('searchIdInput').value.trim().toUpperCase();
+        renderProfiles(sampleProfiles.filter(p => p.id === id));
+    }
+
+    function saveSearch() { alert("तुमचा शोध (Saved Search) यशस्वीरीत्या जतन केला आहे!"); }
+
+    function toggleShortlist(id) {
+        if(shortlistedIds.includes(id)) shortlistedIds = shortlistedIds.filter(x => x !== id);
+        else shortlistedIds.push(id);
+        renderProfiles(sampleProfiles);
+    }
+
+    function renderShortlist() {
+        const list = sampleProfiles.filter(p => shortlistedIds.includes(p.id));
+        document.getElementById('shortlistGrid').innerHTML = list.length ? list.map(createProfileCard).join('') : '<p class="text-muted">अजून कोणतेही प्रोफाईल Shortlist केलेले नाही.</p>';
+    }
+
+    function expressInterest(id, name) {
+        interests.unshift(`${name} (${id}) यांना Interest पाठवला आहे.`);
+        alert(`${name} (${id}) यांना Express Interest पाठवला!`);
+    }
+
+    function renderInterests() {
+        document.getElementById('interestList').innerHTML = interests.map(msg =>
+            `<div class="p-2 border rounded bg-light small d-flex justify-content-between align-items-center gap-2">
+                <span>${msg}</span>
+                <span class="text-nowrap">
+                    <button class="btn btn-success btn-sm py-0 px-2" onclick="alert('Interest Accepted!')">Accept</button>
+                    <button class="btn btn-outline-danger btn-sm py-0 px-2" onclick="alert('Interest Declined.')">Decline</button>
+                </span>
+            </div>`
+        ).join('');
+    }
+
+    function sendChatMessage(e) {
+        e.preventDefault();
+        const input = document.getElementById('chatInput');
+        const box = document.getElementById('chatBox');
+        box.innerHTML += `<div class="text-end mb-2"><span class="badge bg-danger p-2 fw-normal">${input.value}</span></div>`;
+        input.value = "";
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function renderMatches(type) {
+        const list = sampleProfiles.filter(p => type === 'Daily' || p.matchType === type);
+        document.getElementById('matchesGrid').innerHTML = (list.length ? list : sampleProfiles).map(createProfileCard).join('');
+    }
+
+    function handleRegister(e) {
+        e.preventDefault();
+        const id = "SBHM" + Math.floor(200 + Math.random() * 799);
+        const name = document.getElementById('rName').value;
+        const role = document.getElementById('rRole').value;
+        sampleProfiles.unshift({
+            id, name,
+            type: role === 'Bride' ? 'Bride' : 'Groom',
+            age: 25, height: "5'5\"", city: "Maharashtra", state: "Maharashtra",
+            edu: "Graduate", prof: "Working", comm: "-", online: true, matchType: "Daily"
+        });
+        document.getElementById('pName').value = name;
+        bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide();
+        alert(`नोंदणी यशस्वी (${role})!\nतुमचा Profile ID: ${id}\nMobile OTP आणि Email Verification पूर्ण करा.`);
+        showTab('profileTab');
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+        alert("लॉगिन यशस्वी झाले!");
+        showTab('matchesTab');
+    }
+
+    function saveMyProfile(e) {
+        e.preventDefault();
+        alert("तुमची Matrimony Profile माहिती सेव्ह झाली आहे!");
+    }
+
+    function confirmDeleteAccount() {
+        if(confirm("तुम्हाला खरोखर तुमचे अकाउंट डिलीट करायचे आहे का?")) {
+            alert("अकाउंट डिलीट विनंती नोंदवली आहे.");
+        }
+    }
+
+    function selectPlan(plan) {
+        alert(`तुम्ही ${plan} Plan निवडला आहे. पुढील प्रक्रियेसाठी SBH टीमशी संपर्क साधा.`);
+    }
+
+    function renderAdminTable() {
+        document.getElementById('admTotal').innerText = sampleProfiles.length;
+        document.getElementById('admVerified').innerText = sampleProfiles.length;
+        document.getElementById('adminTableBody').innerHTML = sampleProfiles.map(p =>
+            `<tr>
+                <td>${p.id}</td>
+                <td>${p.name}</td>
+                <td>${p.type}</td>
+                <td>${p.city}</td>
+                <td><span class="badge bg-success">Verified</span></td>
+                <td><button class="btn btn-outline-success btn-sm py-0" onclick="alert('${p.id} Photo Approved!')">Approve</button></td>
+                <td><button class="btn btn-outline-danger btn-sm py-0" onclick="alert('${p.id} Account Suspended!')">Suspend</button></td>
+            </tr>`
+        ).join('');
+    }
+</script>
+</body>
+</html>
