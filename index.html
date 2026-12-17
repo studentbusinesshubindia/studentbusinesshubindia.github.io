@@ -6,11 +6,8 @@
     
     <title class="notranslate">Student Business Hub India</title>
     <meta name="facebook-domain-verification" content="xdb1forqs80390cixbhneqe7z8tijn" />
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     
     <style>
@@ -25,7 +22,6 @@
             --text-muted: #64748b;
         }
         
-        /* Hide Google Translate Top Banner */
         .goog-te-banner-frame, 
         .goog-te-banner-frame.skiptranslate, 
         iframe.goog-te-banner-frame,
@@ -47,7 +43,6 @@
             display: none !important;
         }
 
-        /* Light Premium Navbar */
         .navbar-custom { 
             background: rgba(255, 255, 255, 0.95) !important; 
             backdrop-filter: blur(12px);
@@ -58,10 +53,9 @@
             color: var(--primary-accent);
             font-weight: 700;
         }
-        .nav-link { color: #334155 !important; transition: all 0.3s ease; font-weight: 500; }
+        .nav-link { color: #334155 !important; transition: all 0.3s ease; font-weight: 500; cursor: pointer; }
         .nav-link:hover { color: var(--primary-accent) !important; }
 
-        /* Light Hero Section */
         .hero-section { 
             background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
             color: var(--text-dark); 
@@ -69,7 +63,6 @@
             border-bottom: 1px solid var(--border-light);
         }
 
-        /* Premium White Cards */
         .glass-card, .card-custom {
             background: var(--card-bg);
             border: 1px solid var(--border-light);
@@ -99,7 +92,6 @@
         .form-control::placeholder { color: #94a3b8 !important; }
         .form-select option { background-color: #ffffff; color: var(--text-dark); }
 
-        /* Buttons */
         .btn-gradient { 
             background: linear-gradient(90deg, var(--primary-accent) 0%, var(--secondary-accent) 100%); 
             color: #ffffff; 
@@ -137,7 +129,6 @@
         .bg-total-products { background-color: #2563eb; }
         .bg-total-value { background-color: #059669; }
 
-        /* Google Translate Container Fix */
         #google_translate_element {
             display: inline-block;
             margin-left: 15px;
@@ -154,7 +145,6 @@
         }
         .goog-te-gadget span { display: none !important; }
         
-        /* Step Sections Background Override */
         #step2Screen, #step3Screen, #dashboardScreen, #complianceServicesScreen {
             background-color: var(--bg-light) !important;
         }
@@ -171,7 +161,7 @@
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-light navbar-custom sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-bold fs-4 d-flex align-items-center notranslate" translate="no" href="#">
+        <a class="navbar-brand fw-bold fs-4 d-flex align-items-center notranslate" translate="no" href="#" onclick="showPortalHub(); return false;">
             <img src="logo.png" alt="Logo" class="site-logo me-2" onerror="this.style.display='none'">
             <span>Student Business Hub India</span>
         </a>
@@ -181,13 +171,10 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center">
                 <li class="nav-item">
-                    <a class="nav-link px-3" href="#about">आमच्याबद्दल</a>
+                    <a class="nav-link px-3 fw-bold text-primary" href="#" onclick="showPortalHub(); return false;">मुख्य विभाग (4 Parts)</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link px-3" href="#services">सेवा</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link px-3 fw-bold text-primary" href="#monthly-compliance">मासिक जीएसटी व हिशोब</a>
+                    <a class="nav-link px-3" href="#" onclick="openPortal('ecommerce'); return false;">E-Commerce & GST</a>
                 </li>
                 <li class="nav-item">
                     <div id="google_translate_element"></div>
@@ -197,10 +184,76 @@
     </div>
 </nav>
 
-<!-- STEP 1: MAIN REGISTRATION SCREEN -->
-<div id="mainScreen">
+<!-- 4-PART MAIN PORTAL HUB -->
+<div id="portalHubScreen" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill mb-3 fs-6 fw-semibold">
+                <i class="fa-solid fa-layer-group me-1"></i> सर्व सेवा एकाच छताखाली
+            </span>
+            <h1 class="display-6 fw-bold text-dark">Student Business Hub India</h1>
+            <p class="lead text-muted">कृपया तुम्हाला हवी असलेली सेवा निवडा (Select a part to continue)</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- 1. E-Commerce & GST -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 p-4 text-center">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3 mx-auto mb-3" style="width: 70px; height: 70px; display:flex; align-items:center; justify-content:center;">
+                        <i class="fa-solid fa-cart-shopping fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark">1. E-Commerce & GST Services</h5>
+                    <p class="text-muted small flex-grow-1">व्यवसाय नोंदणी, लॉगिन, प्रॉडक्ट लिस्टिंग, मासिक जीएसटी रिटर्न्स आणि अकाउंटिंग सेवा.</p>
+                    <button class="btn btn-gradient w-100 mt-2" onclick="openPortal('ecommerce')">उघडा →</button>
+                </div>
+            </div>
+
+            <!-- 2. Matrimony Service -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 p-4 text-center">
+                    <div class="bg-danger bg-opacity-10 text-danger rounded-circle p-3 mx-auto mb-3" style="width: 70px; height: 70px; display:flex; align-items:center; justify-content:center;">
+                        <i class="fa-solid fa-ring fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark">2. Matrimony Service</h5>
+                    <p class="text-muted small flex-grow-1">विश्वासार्ह आणि सुरक्षित वधू-वर सूचक केंद्र. तुमच्यासाठी योग्य जीवनसाथी शोधा.</p>
+                    <button class="btn btn-danger w-100 mt-2 fw-semibold" onclick="openPortal('matrimony')">उघडा →</button>
+                </div>
+            </div>
+
+            <!-- 3. Business Services & Directory -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 p-4 text-center">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle p-3 mx-auto mb-3" style="width: 70px; height: 70px; display:flex; align-items:center; justify-content:center;">
+                        <i class="fa-solid fa-address-book fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark">3. Business Services & Directory</h5>
+                    <p class="text-muted small flex-grow-1">स्थानिक व्यावसायिक सेवा, तज्ज्ञांची यादी आणि संपर्क क्रमांक एकाच डिरेक्टरीमध्ये.</p>
+                    <button class="btn btn-accent w-100 mt-2" onclick="openPortal('directory')">उघडा →</button>
+                </div>
+            </div>
+
+            <!-- 4. Travel Booking Service -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom h-100 p-4 text-center">
+                    <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-3 mx-auto mb-3" style="width: 70px; height: 70px; display:flex; align-items:center; justify-content:center;">
+                        <i class="fa-solid fa-plane-departure fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark">4. Travel Booking Service</h5>
+                    <p class="text-muted small flex-grow-1">विमान, रेल्वे, बस तिकीट बुकिंग, हॉटेल आणि फॅमिली टूर पॅकेजेस.</p>
+                    <button class="btn btn-warning w-100 mt-2 fw-semibold text-dark" onclick="openPortal('travel')">उघडा →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PART 1: E-COMMERCE & GST MAIN SCREEN -->
+<div id="mainScreen" class="hide-section">
     <section class="hero-section">
         <div class="container">
+            <button class="btn btn-outline-primary btn-sm mb-3" onclick="showPortalHub()">
+                <i class="fa-solid fa-arrow-left me-1"></i> ४ मुख्य विभागांवर परत जा
+            </button>
             <div class="row align-items-center g-4">
                 <div class="col-lg-7 text-center text-lg-start">
                     <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill mb-3 fs-6 fw-semibold">
@@ -214,7 +267,6 @@
                     </p>
                 </div>
                 
-                <!-- Existing User Login Card -->
                 <div class="col-lg-5">
                     <div class="glass-card p-4">
                         <div class="text-center mb-3">
@@ -238,11 +290,9 @@
         </div>
     </section>
 
-    <!-- REGISTRATION FORMS SECTION -->
     <section class="py-5" id="registrationFormsSection">
         <div class="container">
             <div class="row g-4">
-                <!-- BUSINESS OWNER FORM (STEP 1) -->
                 <div class="col-md-6" id="register-owner">
                     <div class="card card-custom p-4 shadow-sm h-100">
                         <h3 class="fw-bold mb-3 text-center text-primary"><i class="fa-solid fa-store me-2"></i>Business Owner Registration</h3>
@@ -279,7 +329,6 @@
                     </div>
                 </div>
 
-                <!-- STUDENT EXECUTIVE FORM -->
                 <div class="col-md-6" id="register-student">
                     <div class="card card-custom p-4 shadow-sm h-100">
                         <h3 class="fw-bold mb-3 text-center text-primary"><i class="fa-solid fa-user-graduate me-2"></i>Student Executive Registration</h3>
@@ -316,7 +365,6 @@
         </div>
     </section>
 
-    <!-- ABOUT US SECTION -->
     <section class="py-5 bg-white border-top border-bottom border-slate-200" id="about">
         <div class="container">
             <h2 class="fw-bold text-center mb-4 text-dark">आमच्याबद्दल (About Us)</h2>
@@ -337,7 +385,6 @@
         </div>
     </section>
 
-    <!-- BASIC SERVICES SECTION -->
     <section class="py-5" id="services">
         <div class="container">
             <h2 class="fw-bold text-center mb-4 text-dark">आमच्या डिजिटल सेवा (Our Digital Services)</h2>
@@ -367,7 +414,6 @@
         </div>
     </section>
 
-    <!-- MONTHLY COMPLIANCE & ACCOUNTING SERVICES -->
     <section class="py-5 bg-white border-top" id="monthly-compliance">
         <div class="container">
             <div class="text-center mb-5">
@@ -509,13 +555,81 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 </div>
 
-<!-- STEP 4: CUSTOMER SERVICES DASHBOARD -->
+<!-- PART 2: MATRIMONY SERVICE -->
+<div id="matrimonyScreen" class="hide-section py-5">
+    <div class="container">
+        <button class="btn btn-outline-secondary btn-sm mb-4" onclick="showPortalHub()">
+            <i class="fa-solid fa-arrow-left me-1"></i> ४ मुख्य विभागांवर परत जा
+        </button>
+        <div class="card card-custom p-4 shadow-sm">
+            <h2 class="fw-bold text-danger mb-2"><i class="fa-solid fa-ring me-2"></i>Matrimony Service (वधू-वर सूचक केंद्र)</h2>
+            <p class="text-muted mb-4">विश्वासार्ह प्रोफाइल्स आणि सुरक्षित सेवेद्वारे तुमचा जोडीदार शोधण्याचा प्रवास आता अधिक सोपा.</p>
+            <div class="row g-3">
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>Verified Profiles</strong><p class="small text-muted mb-0">पडताळणी केलेली सुरक्षित प्रोफाइल्स.</p></div></div>
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>Personal Assistance</strong><p class="small text-muted mb-0">वैयक्तिक मार्गदर्शन आणि सपोर्ट.</p></div></div>
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>Easy Registration</strong><p class="small text-muted mb-0">थेट व्हॉट्सॲपद्वारे नोंदणी करा.</p></div></div>
+            </div>
+            <div class="mt-4">
+                <a href="https://wa.me/919822668902?text=मला%20Matrimony%20Service%20मध्ये%20नोंदणी%20करायची%20आहे." target="_blank" class="btn btn-danger fw-bold px-4">
+                    <i class="fa-brands fa-whatsapp me-1"></i> व्हॉट्सॲपवर नोंदणी करा
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PART 3: BUSINESS SERVICES & DIRECTORY -->
+<div id="directoryScreen" class="hide-section py-5">
+    <div class="container">
+        <button class="btn btn-outline-secondary btn-sm mb-4" onclick="showPortalHub()">
+            <i class="fa-solid fa-arrow-left me-1"></i> ४ मुख्य विभागांवर परत जा
+        </button>
+        <div class="card card-custom p-4 shadow-sm">
+            <h2 class="fw-bold text-success mb-2"><i class="fa-solid fa-address-book me-2"></i>Business Services & Directory</h2>
+            <p class="text-muted mb-4">स्थानिक आणि व्यावसायिक सेवांची विश्वासार्ह माहिती आता एकाच ठिकाणी.</p>
+            <div class="row g-3">
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>Local Professionals</strong><p class="small text-muted mb-0">विश्वासार्ह व्यावसायिक आणि सेवा पुरवठादार.</p></div></div>
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>Business Consulting</strong><p class="small text-muted mb-0">नवीन व्यवसाय नोंदणी व सल्लागार सेवा.</p></div></div>
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>List Your Business</strong><p class="small text-muted mb-0">तुमचा व्यवसाय डिरेक्टरीमध्ये जोडा.</p></div></div>
+            </div>
+            <div class="mt-4">
+                <a href="https://wa.me/919822668902?text=मला%20Service%20Directory%20मध्ये%20माझा%20व्यवसाय%20जोडायचा%20आहे." target="_blank" class="btn btn-accent fw-bold px-4">
+                    <i class="fa-brands fa-whatsapp me-1"></i> व्हॉट्सॲपवर संपर्क साधा
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PART 4: TRAVEL BOOKING SERVICE -->
+<div id="travelScreen" class="hide-section py-5">
+    <div class="container">
+        <button class="btn btn-outline-secondary btn-sm mb-4" onclick="showPortalHub()">
+            <i class="fa-solid fa-arrow-left me-1"></i> ४ मुख्य विभागांवर परत जा
+        </button>
+        <div class="card card-custom p-4 shadow-sm">
+            <h2 class="fw-bold text-warning mb-2"><i class="fa-solid fa-plane-departure me-2"></i>Travel Booking Service (ट्रॅव्हल बुकिंग)</h2>
+            <p class="text-muted mb-4">तुमचा प्रवास करा अधिक आरामदायी आणि सोपा—सर्वोत्तम आणि किफायतशीर दरात.</p>
+            <div class="row g-3">
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>Flight / Train / Bus</strong><p class="small text-muted mb-0">देशांतर्गत व आंतरराष्ट्रीय तिकीट बुकिंग.</p></div></div>
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>Hotel Reservation</strong><p class="small text-muted mb-0">बजेट व लक्झरी हॉटेल बुकिंग.</p></div></div>
+                <div class="col-md-4"><div class="p-3 border rounded bg-light"><strong>Tour Packages</strong><p class="small text-muted mb-0">फॅमिली व ग्रुप टूर पॅकेजेस.</p></div></div>
+            </div>
+            <div class="mt-4">
+                <a href="https://wa.me/919822668902?text=मला%20Travel%20Booking%20Service%20ची%20माहिती%20हवी%20आहे." target="_blank" class="btn btn-warning text-dark fw-bold px-4">
+                    <i class="fa-brands fa-whatsapp me-1"></i> व्हॉट्सॲपवर बुकिंग करा
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
 <div id="dashboardScreen" class="hide-section py-4">
     <div class="container px-4">
         <div class="card shadow-sm border-0 mb-4 bg-primary text-white">
@@ -596,12 +710,11 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
 
-<!-- STEP 2: PERSONAL INFORMATION SCREEN -->
+<!-- STEP 2 -->
 <div id="step2Screen" class="hide-section py-4">
     <div class="container px-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -692,7 +805,7 @@
     </div>
 </div>
 
-<!-- STEP 3: PRODUCTS INFORMATION SCREEN -->
+<!-- STEP 3 -->
 <div id="step3Screen" class="hide-section py-4">
     <div class="container px-4">
         <div class="card p-3 mb-3 border-primary shadow-sm bg-white">
@@ -715,7 +828,6 @@
                 <i class="fa-solid fa-box-open me-2"></i>Products Information (उत्पादनाची माहिती)
             </div>
             <div class="card-body p-3">
-                
                 <div id="priceAlert" class="alert alert-danger d-none py-2" role="alert">
                     <i class="fa-solid fa-circle-exclamation me-2"></i><strong>त्रुटी!</strong> Selling Price ही MRP पेक्षा जास्त असू शकत नाही.
                 </div>
@@ -753,7 +865,6 @@
 
                 <hr class="my-3">
 
-                <!-- Table -->
                 <div class="table-responsive">
                     <table class="table table-bordered align-middle text-center small border-secondary">
                         <thead class="table-dark">
@@ -789,7 +900,6 @@
                     </div>
                 </div>
 
-                <!-- Complete Button -->
                 <div class="text-end mt-3">
                     <button type="button" id="saveBtn" class="btn btn-success fw-bold px-4" onclick="saveCustomerAndResetForm()">
                         <span id="btnSaveSpinner" class="spinner-border spinner-border-sm d-none me-1" role="status"></span>
@@ -808,7 +918,6 @@
     </div>
 </footer>
 
-<!-- JS SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script type="text/javascript">
@@ -823,16 +932,43 @@ function googleTranslateElementInit() {
 <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script>
-  // Google Apps Script Deploy Web App URL
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFNWLmTPvm4FnOJhnfTc3JlDadIBqjQcnlumyGsFTfSkkyuzQHgHXaPQzize52BlIChQ/exec";
 
   let productsList = [];
   let currentImageBase64 = "";
 
+  function hideAllPortals() {
+    const ids = ['portalHubScreen', 'mainScreen', 'step2Screen', 'step3Screen', 'dashboardScreen', 'matrimonyScreen', 'directoryScreen', 'travelScreen'];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hide-section');
+    });
+  }
+
+  function showPortalHub() {
+    hideAllPortals();
+    const hub = document.getElementById('portalHubScreen');
+    if (hub) hub.classList.remove('hide-section');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openPortal(type) {
+    hideAllPortals();
+    if (type === 'ecommerce') {
+      document.getElementById('mainScreen').classList.remove('hide-section');
+    } else if (type === 'matrimony') {
+      document.getElementById('matrimonyScreen').classList.remove('hide-section');
+    } else if (type === 'directory') {
+      document.getElementById('directoryScreen').classList.remove('hide-section');
+    } else if (type === 'travel') {
+      document.getElementById('travelScreen').classList.remove('hide-section');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   document.addEventListener("DOMContentLoaded", function() {
     autoFillLoginId();
 
-    // Image Compression Handler
     const imgInput = document.getElementById('prodImg');
     if (imgInput) {
       imgInput.addEventListener('change', function(e) {
@@ -868,9 +1004,6 @@ function googleTranslateElementInit() {
       });
     }
 
-    // =========================================================
-    // 📝 STEP 1: BUSINESS OWNER REGISTRATION
-    // =========================================================
     const ownerForm = document.getElementById('ownerStep1Form');
     if (ownerForm) {
       ownerForm.addEventListener('submit', function(e) {
@@ -906,7 +1039,6 @@ function googleTranslateElementInit() {
           let generatedCustId = (data && data.customerId) ? data.customerId : "CUST" + Math.floor(1000 + Math.random() * 9000);
           localStorage.setItem('activeCustomerId', generatedCustId);
 
-          // Pre-fill Step 2 Form
           if(document.getElementById('custName')) document.getElementById('custName').value = nameVal;
           if(document.getElementById('businessName')) document.getElementById('businessName').value = bNameVal;
           if(document.getElementById('shopName')) document.getElementById('shopName').value = bNameVal;
@@ -916,11 +1048,8 @@ function googleTranslateElementInit() {
           const step2Badge = document.getElementById('displayStep2CustId');
           if (step2Badge) step2Badge.innerText = "तुमचा Customer ID: " + generatedCustId;
 
-          // Switch Screen
-          document.getElementById('mainScreen').classList.add('hide-section');
+          hideAllPortals();
           document.getElementById('step2Screen').classList.remove('hide-section');
-          document.getElementById('step3Screen').classList.add('hide-section');
-          document.getElementById('dashboardScreen').classList.add('hide-section');
 
           window.scrollTo({ top: 0, behavior: 'smooth' });
         })
@@ -932,15 +1061,12 @@ function googleTranslateElementInit() {
           let localId = "CUST" + Math.floor(1000 + Math.random() * 9000);
           localStorage.setItem('activeCustomerId', localId);
 
-          document.getElementById('mainScreen').classList.add('hide-section');
+          hideAllPortals();
           document.getElementById('step2Screen').classList.remove('hide-section');
         });
       });
     }
 
-    // =========================================================
-    // 🎓 STUDENT EXECUTIVE REGISTRATION FORM
-    // =========================================================
     const studentForm = document.getElementById('studentForm');
     if (studentForm) {
       studentForm.addEventListener('submit', function(e) {
@@ -985,9 +1111,6 @@ function googleTranslateElementInit() {
     }
   });
 
-  // =========================================================
-  // 👥 STEP 2: PERSONAL INFORMATION FORM HANDLER
-  // =========================================================
   function handleStep2Submit(e) {
     if (e) e.preventDefault();
 
@@ -1049,9 +1172,6 @@ function googleTranslateElementInit() {
     });
   }
 
-  // =========================================================
-  // 🔐 LOGIN HANDLER
-  // =========================================================
   function handleReLogin(e) {
     if (e && e.preventDefault) e.preventDefault();
 
@@ -1085,9 +1205,7 @@ function googleTranslateElementInit() {
         localStorage.setItem('activeCustomerId', custId);
         localStorage.setItem('activePassword', pass);
 
-        document.getElementById('mainScreen').classList.add('hide-section');
-        document.getElementById('step2Screen').classList.add('hide-section');
-        document.getElementById('step3Screen').classList.add('hide-section');
+        hideAllPortals();
         document.getElementById('dashboardScreen').classList.remove('hide-section');
 
         const dashBadge = document.getElementById('dashboardCustId');
@@ -1105,9 +1223,6 @@ function googleTranslateElementInit() {
     });
   }
 
-  // =========================================================
-  // 🛒 STEP 3: SAVE PRODUCTS
-  // =========================================================
   function saveCustomerAndResetForm() {
     if (productsList.length === 0) {
       alert("कृपया सबमिट करण्यापूर्वी किमान १ प्रॉडक्ट टेबलमध्ये जोडा!");
@@ -1149,13 +1264,11 @@ function googleTranslateElementInit() {
     });
   }
 
-  // Dashboard Service Routing
   function openServicePoint(serviceType) {
     if (serviceType === 'products') {
-      document.getElementById('dashboardScreen').classList.add('hide-section');
       goToProductScreen();
     } else if (serviceType === 'personalInfo') {
-      document.getElementById('dashboardScreen').classList.add('hide-section');
+      hideAllPortals();
       const activeCustId = localStorage.getItem('activeCustomerId') || "CUST-----";
       const step2Badge = document.getElementById('displayStep2CustId');
       if (step2Badge) step2Badge.innerText = "तुमचा Customer ID: " + activeCustId;
@@ -1167,8 +1280,7 @@ function googleTranslateElementInit() {
     } else if (serviceType === 'ecommerce') {
       alert("E-Commerce Listing Support Request Submitted!");
     } else if (serviceType === 'compliance') {
-      document.getElementById('dashboardScreen').classList.add('hide-section');
-      document.getElementById('mainScreen').classList.remove('hide-section');
+      openPortal('ecommerce');
       const compElem = document.getElementById('monthly-compliance');
       if(compElem) compElem.scrollIntoView({ behavior: 'smooth' });
     }
@@ -1177,14 +1289,11 @@ function googleTranslateElementInit() {
   function logoutUser() {
     localStorage.removeItem('activeCustomerId');
     localStorage.removeItem('activePassword');
-    document.getElementById('dashboardScreen').classList.add('hide-section');
-    document.getElementById('mainScreen').classList.remove('hide-section');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showPortalHub();
   }
 
   function goToProductScreen() {
-    document.getElementById('step2Screen').classList.add('hide-section');
-    document.getElementById('dashboardScreen').classList.add('hide-section');
+    hideAllPortals();
     document.getElementById('step3Screen').classList.remove('hide-section');
 
     const activeCustId = localStorage.getItem('activeCustomerId') || "CUST-XXXX";
@@ -1195,15 +1304,11 @@ function googleTranslateElementInit() {
   }
 
   function goBackToMainScreen() {
-    document.getElementById('step2Screen').classList.add('hide-section');
-    document.getElementById('step3Screen').classList.add('hide-section');
-    document.getElementById('dashboardScreen').classList.add('hide-section');
-    document.getElementById('mainScreen').classList.remove('hide-section');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    openPortal('ecommerce');
   }
 
   function goBackToDashboardOrMain() {
-    document.getElementById('step2Screen').classList.add('hide-section');
+    hideAllPortals();
     if (localStorage.getItem('activeCustomerId')) {
       document.getElementById('dashboardScreen').classList.remove('hide-section');
     } else {
@@ -1213,7 +1318,7 @@ function googleTranslateElementInit() {
   }
 
   function goBackToDashboardOrStep2() {
-    document.getElementById('step3Screen').classList.add('hide-section');
+    hideAllPortals();
     if (localStorage.getItem('activeCustomerId')) {
       document.getElementById('dashboardScreen').classList.remove('hide-section');
     } else {
@@ -1222,7 +1327,6 @@ function googleTranslateElementInit() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Add Product locally
   function addProductToTable() {
     const name = document.getElementById('prodName').value;
     const mrp = parseFloat(document.getElementById('prodMRP').value);
@@ -1320,7 +1424,7 @@ function googleTranslateElementInit() {
     if(document.getElementById('ownerStep1Form')) document.getElementById('ownerStep1Form').reset();
     productsList = [];
     renderTable();
-    goBackToMainScreen();
+    showPortalHub();
   }
 
   function toggleLoading(button, spinner, textElem, isLoading, textContent) {
@@ -1347,3 +1451,4 @@ function googleTranslateElementInit() {
 </script>
 
 </body>
+</html>
